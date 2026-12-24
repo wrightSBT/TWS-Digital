@@ -120,7 +120,15 @@
 <div><p class="eyebrow">06 / START A CONVERSATION</p><h2>Tell us about<br>your <em>business.</em></h2>
 <p class="contact-copy">Three quick answers and we will take it from there.</p>
 <a class="contact-email" href="mailto:hello@twsdigital.tech">Prefer email? hello@twsdigital.tech</a></div>
-<form class="brief" id="brief">
+<div class="brief-actions"><button type="button" class="button button-green" data-open="form">Start a project</button><button type="button" class="button brief-outline" data-open="call">Book a call</button></div></div></section>
+</main>
+
+<footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TWS<span class="brand-dot">.</span></span><span class="brand-name">DIGITAL</span></a><p>Building digital experiences that move businesses forward.</p><div class="footer-links"><a href="portfolio.html">Work</a><a href="#services">Services</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div><small>© <span id="year"></span> TWS Digital · Botswana</small></div></footer>
+<a class="whatsapp-float" href="https://wa.me/26773245174?text=Hi%20TWS%20Digital" aria-label="Chat with TWS Digital on WhatsApp" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+<script src="https://unpkg.com/lucide@latest"></script>
+<dialog class="brief-dialog" id="brief-dialog" aria-labelledby="brief-title">
+<div class="brief-head"><h3 id="brief-title">Start a project</h3><button type="button" class="brief-close" aria-label="Close">&times;</button></div>
+<div data-view="form"><form class="brief" id="brief">
 <fieldset><legend>What do you need?</legend>
 <label><input type="radio" name="need" value="Bookings" required>Bookings</label>
 <label><input type="radio" name="need" value="More enquiries">More enquiries</label>
@@ -130,11 +138,8 @@
 <label>Business name<input name="business" autocomplete="organization" required></label>
 <button class="button button-green" type="submit" value="whatsapp">Send on WhatsApp <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
 <button class="brief-alt" type="submit" value="email">or send by email</button>
-</form></div></section>
-</main>
-
-<footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TWS<span class="brand-dot">.</span></span><span class="brand-name">DIGITAL</span></a><p>Building digital experiences that move businesses forward.</p><div class="footer-links"><a href="portfolio.html">Work</a><a href="#services">Services</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div><small>© <span id="year"></span> TWS Digital · Botswana</small></div></footer>
-<a class="whatsapp-float" href="https://wa.me/26773245174?text=Hi%20TWS%20Digital" aria-label="Chat with TWS Digital on WhatsApp" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i></a>
-<script src="https://unpkg.com/lucide@latest"></script>
+</form><button type="button" class="brief-switch" data-open="call">Rather talk? Book a call</button></div>
+<div data-view="call" hidden></div>
+</dialog>
 <script src="script.js"></script>
 </body></html>

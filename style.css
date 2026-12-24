@@ -117,3 +117,11 @@
 .brief fieldset label:has(input:checked){background:var(--green);border-color:var(--green);color:#000}.brief fieldset label:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
 .brief .button{height:54px;border-radius:14px;gap:8px;font-size:14px;margin-top:4px}.brief-alt{padding:0}
 @media(max-width:760px){.brief{padding:20px;border-radius:20px}}
+/* brief dialog */
+.brief-actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;justify-self:end}.brief-actions .button{justify-content:center;height:54px;border-radius:14px;font:700 14px var(--font);cursor:pointer;border:1px solid var(--green)}.brief-outline{background:none;color:#fff}
+.brief-dialog{margin:auto;width:min(460px,calc(100% - 24px));max-height:92dvh;overflow:auto;padding:22px;border:1px solid #2b2e27;border-radius:24px;background:#11120f;color:#fff;box-shadow:0 30px 80px #000a}
+.brief-dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}body:has(.brief-dialog[open]){overflow:hidden}
+.brief-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brief-head h3{font-size:26px}.brief-close{width:40px;height:40px;border-radius:50%;border:1px solid #33362f;background:#1c1e19;color:#fff;font-size:22px;cursor:pointer}
+.brief-dialog .brief{padding:0;border:0;background:none;box-shadow:none}
+.brief-switch{display:block;width:100%;margin-top:14px;padding:10px;background:none;border:0;color:var(--green);font:600 13px var(--font);text-align:center;cursor:pointer}
+.brief-dialog iframe{width:100%;height:min(620px,70dvh);border:0;border-radius:16px;background:#fff}
