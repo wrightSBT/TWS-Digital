@@ -10,7 +10,7 @@ else window.open(`https://wa.me/26773245174?text=${encodeURIComponent(msg)}`,'_b
 
 
 // Paste your booking link here, e.g. https://calendly.com/your-name/20min
-const BOOKING_URL='';
+const BOOKING_URL='https://cal.com/twsebate/intro';
 const dialog=document.getElementById('brief-dialog');
 if(dialog&&dialog.showModal){
 const call=dialog.querySelector('[data-view="call"]');
