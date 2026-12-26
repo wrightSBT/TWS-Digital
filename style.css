@@ -125,3 +125,35 @@
 .brief-dialog .brief{padding:0;border:0;background:none;box-shadow:none}
 .brief-switch{display:block;width:100%;margin-top:14px;padding:10px;background:none;border:0;color:var(--green);font:600 13px var(--font);text-align:center;cursor:pointer}
 .brief-dialog iframe{width:100%;height:min(620px,70dvh);border:0;border-radius:16px;background:#fff}
+
+/* offers */
+.offers-section{padding-top:30px}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.offer-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;transition:transform .2s,border-color .2s}
+.offer-card:hover{transform:translateY(-3px);border-color:var(--green)}
+.offer-card .service-icon{margin:0 0 22px}
+.offer-who{font-size:13px;font-weight:600;color:var(--green-ink)}
+.offer-card h3{font-size:27px;line-height:1.08;letter-spacing:-.04em;margin:6px 0 12px}
+.offer-card p{font-size:15px;color:#666b60;margin-bottom:26px}
+.offer-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.offer-foot strong{font-size:22px;letter-spacing:-.03em}.offer-foot svg{width:14px;height:14px;vertical-align:middle;margin-left:5px}
+.offer-inline{color:var(--green-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.offer-hero h1{max-width:900px}.offer-hero .hero-copy{width:min(900px,100%)}.offer-hero .hero-lede{font-size:18px}
+.offer-problem{background:var(--ink);color:#fff;padding:76px 0}
+.offer-problem .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.offer-problem h2{font-size:clamp(32px,4vw,50px);line-height:1.05}.offer-problem p{font-size:17px;line-height:1.65;color:#c5c9be}
+.offer-split{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:start}
+.offer-list{list-style:none;margin-top:18px}
+.offer-list li{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.offer-list svg{width:20px;height:20px;color:var(--green-ink);margin-top:3px}
+.offer-list h3{font-size:20px;letter-spacing:-.03em;line-height:1.25}.offer-list p{font-size:15px;color:#666b60;margin-top:4px}
+.price-card{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:14px;font-size:15px;color:#55594f;scroll-margin-top:96px}
+.price-card .price{font-size:58px;font-weight:700;letter-spacing:-.055em;line-height:1;color:var(--black)}
+.price-card .promise{display:grid;grid-template-columns:22px 1fr;gap:10px;background:#eef2e8;border-radius:14px;padding:16px;color:var(--ink)}
+.promise svg{width:20px;height:20px;color:var(--green-ink);margin-top:2px}
+.price-card .button{justify-content:center;height:52px;font-size:14px}
+.price-call{background:none;border:0;padding:8px;font:600 14px var(--font);color:var(--green-ink);cursor:pointer}
+.offer-others{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:34px;font-size:14px;color:#666b60}
+@media(max-width:900px){.offer-grid,.offer-problem .wrap,.offer-split{grid-template-columns:1fr}.offer-problem .wrap{gap:20px}.offer-split{gap:40px}.price-card{position:static}}
+@media(max-width:650px){.offers-section{padding-top:10px}.offer-problem{padding:56px 0}.offer-hero .hero-lede{font-size:16px}.offer-hero h1{font-size:clamp(38px,11vw,56px)}}
+@media(min-width:651px) and (max-width:900px){.nav{gap:18px}}

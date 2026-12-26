@@ -4,7 +4,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 const brief=document.getElementById('brief');
 if(brief)brief.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(brief);const v=k=>(d.get(k)||'').trim();
-const msg=`Hi TWS Digital, I'm ${v('name')} from ${v('business')}. I need: ${v('need')}.`;
+const msg=`Hi TWS Digital, I'm ${v('name')} from ${v('business')}. ${document.body.dataset.offer?`I'm interested in ${document.body.dataset.offer}`:`I need: ${v('need')}`}.`;
 if(e.submitter&&e.submitter.value==='email')location.href=`mailto:hello@twsdigital.tech?subject=${encodeURIComponent('Project brief: '+v('business'))}&body=${encodeURIComponent(msg)}`;
 else window.open(`https://wa.me/26773245174?text=${encodeURIComponent(msg)}`,'_blank','noopener');});
 
