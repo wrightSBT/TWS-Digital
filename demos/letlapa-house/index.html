@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letlapa House, Gaborone (website concept by TWS Digital)</title>
+<meta name="description" content="A guest house website concept by TWS Digital. Letlapa House is fictional, and its prices are samples.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#25343A">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--slate:#25343A;--slate-2:#52636A;--stone:#E6EAE9;--line:#C6CECC;--lemon:#F4D93E;--leaf:#285B3A;--leaf-dark:#1D452C;--white:#fff;--red:#A3271B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.55 Bricolage,system-ui,sans-serif;color:var(--slate);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--stone)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.in{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}
+.concept{background:var(--slate);color:#fff;font-size:14px;padding:9px 20px;text-align:center}
+.concept a{text-underline-offset:3px;white-space:nowrap}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.name{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}
+.links{display:flex;gap:26px;align-items:center;font-size:16px}.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--leaf);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--leaf-dark)}
+.top .btn{min-height:42px;padding:0 18px}
+/* first screen: the answers */
+.first{display:grid;grid-template-columns:1.1fr .9fr;min-height:min(680px,calc(100vh - 105px))}
+.first .pic{min-height:0;position:relative}.first .pic img{position:absolute;inset:0;object-position:50% 70%}
+.first .say{background:var(--lemon);padding:clamp(32px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(46px,6.6vw,84px);line-height:.94;letter-spacing:-.045em;font-weight:800}
+.say>p{margin:20px 0 28px;font-size:19px;max-width:34ch}
+.answers{border-top:2px solid var(--slate);margin-bottom:28px}
+.answers div{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #25343A55}
+.answers dt{font-weight:700}
+.say .btn{align-self:flex-start;background:var(--slate)}.say .btn:hover{background:#111b1f}
+section{padding:clamp(64px,9vw,108px) 0}
+.lead{max-width:56ch;margin-top:14px;color:var(--slate-2)}
+/* rates */
+.rates{margin-top:36px;border-top:2px solid var(--slate)}
+.rate{display:grid;grid-template-columns:190px 1fr 130px 130px auto;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.rate .ph{height:126px}.rate h3{font-size:26px}.rate p{color:var(--slate-2);margin-top:6px;max-width:38ch}
+.cost b{display:block;font-size:34px;line-height:1;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}.cost span{font-size:15px;color:var(--slate-2)}
+.cost.none b{font-weight:400;font-size:18px;letter-spacing:0;line-height:34px}
+/* included */
+.incl{background:var(--stone)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px}
+.three h3{font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--slate)}
+.three ul{list-style:none}.three li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}
+.three li b{white-space:nowrap}
+/* find us */
+.find{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.find ol{margin:22px 0 26px 22px}.find li{padding:5px 0 5px 6px}
+.map{background:var(--stone);border-radius:6px;overflow:hidden}.map svg{display:block;width:100%;height:auto}
+.rules{padding-top:0}.rules .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.rules .ph{height:440px}
+.rules dl{margin-top:26px}.rules dt{font-weight:700;margin-top:16px}.rules dd{color:var(--slate-2)}
+.last{background:var(--slate);color:#fff}.last .in{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.last .btn{background:var(--lemon);color:var(--slate)}.last .btn:hover{background:#ffe964}
+footer{padding:26px 0 100px;font-size:14px;color:var(--slate-2)}
+.stick{display:none}
+/* booking pop-up */
+dialog{margin:auto;width:min(480px,100% - 24px);max-height:94dvh;overflow:auto;border:0;border-radius:12px;padding:24px;color:var(--slate)}
+dialog::backdrop{background:#25343Acc}body:has(dialog[open]){overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dh h2{font-size:28px}
+.x{width:44px;height:44px;border:0;background:var(--stone);border-radius:50%;font-size:22px;line-height:1}
+form{display:grid;gap:16px}fieldset{border:0}legend,label>span{font-weight:600;font-size:15px;display:block;margin-bottom:7px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips label{position:relative;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.25;cursor:pointer}
+.chips label:hover{border-color:var(--slate)}.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips small{display:block;color:var(--slate-2);font-size:14px}.chips label:has(:checked){background:var(--lemon);border-color:var(--slate)}.chips label:has(:checked) small{color:var(--slate)}
+.chips label:has(:focus-visible){outline:3px solid var(--leaf);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input:not([type=radio]),select{width:100%;min-width:0;height:50px;border:1.5px solid var(--line);border-radius:6px;background:#fff;padding:0 12px;font-size:16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--slate);padding-top:12px}.total b{font-size:34px;letter-spacing:-.04em;line-height:1}
+.err{color:var(--red);font-weight:600;font-size:15px}.err:empty{display:none}
+form .btn{width:100%;min-height:54px}
+.chat{background:#E3DCD2;border-radius:8px;padding:16px;margin:4px 0 16px}
+.bub{background:#D8F5C8;border-radius:8px 0 8px 8px;padding:12px 14px;margin-left:24px;white-space:pre-line;font-size:16px;line-height:1.45}
+.plain{background:none;border:0;padding:12px;width:100%;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:900px){.rate{grid-template-columns:120px 1fr 1fr;gap:8px 16px}.rate .ph{height:100%;min-height:150px;grid-row:1/4}.rate>div:nth-child(2){grid-column:2/4}.rate .btn{grid-column:2/4}.find,.rules .two{grid-template-columns:1fr;gap:34px}.three{gap:26px}}
+@media(max-width:700px){
+.links a:not(.btn){display:none}.top .btn{display:none}.top .in{height:56px}
+.first{display:block;min-height:0}.first .pic{height:34vh;min-height:230px}.first .say{padding:28px 20px 34px}.say>p{margin:14px 0 20px;font-size:17px}.answers{margin-bottom:22px}.answers div{grid-template-columns:86px 1fr;padding:9px 0}.say .btn{display:none}.answers{margin-bottom:0!important}
+.rate{grid-template-columns:96px 1fr 1fr}.rate h3{font-size:23px}.cost b{font-size:28px}
+.three{grid-template-columns:1fr}.rules .ph{height:300px}
+.stick{display:flex;position:fixed;inset:auto 0 0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:16px;line-height:1.2}.stick b{display:block;font-size:20px}.stick .btn{flex:1;max-width:210px}
+dialog{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="concept">Website concept by TWS Digital. Letlapa House isn’t a real guest house. <a href="../../guest-houses.html">Get a page like this</a></p>
+<header class="top"><div class="in"><a class="name" href="#home">Letlapa House</a><nav class="links" aria-label="Main"><a href="#rooms">Rooms and prices</a><a href="#included">What’s included</a><a href="#find">Find us</a><a href="#groups">Groups</a><button class="btn" type="button" data-book>Book a stay</button></nav></div></header>
+<main id="home">
+<div class="first">
+  <div class="pic"><img src="https://images.unsplash.com/photo-1769622341473-d0b5eaac6d0c?w=1100&q=70&auto=format&fit=crop" alt="Garden chairs under a lemon tree beside a tiled-roof house at dusk" fetchpriority="high"></div>
+  <div class="say"><h1>Rooms from P450 a night.</h1><p>Seven quiet rooms in Gaborone, a pool, and a lemon tree to sit under.</p>
+  <dl class="answers"><div><dt>Where</dt><dd>Block 8, ten minutes from the airport</dd></div><div><dt>Breakfast</dt><dd>P60 a person, or use the kitchen free</dd></div><div><dt>Pool</dt><dd>Free when you stay the night</dd></div><div><dt>Day stay</dt><dd>From P250, 10:00 to 16:00</dd></div></dl>
+  <button class="btn" type="button" data-book>Book a stay</button></div>
+</div>
+
+<section id="rooms"><div class="in"><h2>Rooms and prices</h2><p class="lead">The price is for the room, not per person. It’s the same on weekends.</p>
+<div class="rates" id="rates"></div></div></section>
+
+<section class="incl" id="included"><div class="in"><h2>What’s included</h2><div class="three">
+<div><h3>In every price</h3><ul><li>Wi-Fi</li><li>Secure parking</li><li>Shared kitchen</li><li>Air conditioning</li><li>DStv in the lounge</li></ul></div>
+<div><h3>Costs extra</h3><ul><li>Breakfast, per person <b>P60</b></li><li>Dinner, order by 15:00 <b>P95</b></li><li>Airport pick-up <b>P120</b></li><li>Laundry, per load <b>P50</b></li></ul></div>
+<div><h3>Good to know</h3><ul><li>Check in <b>from 14:00</b></li><li>Check out <b>by 10:00</b></li><li>Children under 6 <b>stay free</b></li><li>Pets <b>not allowed</b></li></ul></div>
+</div></div></section>
+
+<section id="find"><div class="in find"><div><h2>Find us</h2><p class="lead">Block 8, Gaborone. Look for the grey stone wall and the yellow gate.</p><ol><li>From the airport road, turn at the Block 8 lights.</li><li>Pass the filling station, then take the second left.</li><li>We’re the fourth house on the right.</li></ol><p class="lead">Coming by taxi? We’ll send your driver a pin when you book.</p></div>
+<div class="map"><svg viewBox="0 0 640 440" role="img" aria-label="Sketch map: from the airport road, turn at the Block 8 lights, pass the filling station, take the second left, fourth house on the right"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 356H650" stroke-width="38"/><path d="M170 356V-10" stroke-width="28"/><path d="M170 246H-10M170 118H-10M170 180H650M430 180V-10M520 356V180" stroke-width="18"/></g><path d="M600 356H170V118H62" fill="none" stroke="#285B3A" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/><g font-family="Bricolage,sans-serif" font-size="19" fill="#25343A"><text x="330" y="394">Airport road</text><text x="196" y="330">Block 8 lights</text><text x="196" y="286">Filling station</text><circle cx="170" cy="280" r="7"/></g><path d="M62 104c-18-22-27-35-27-48a27 27 0 0 1 54 0c0 13-9 26-27 48z" fill="#F4D93E" stroke="#25343A" stroke-width="3"/><circle cx="62" cy="55" r="8" fill="#25343A"/><text x="100" y="62" font-family="Bricolage,sans-serif" font-weight="700" font-size="21" fill="#25343A" stroke="#E6EAE9" stroke-width="6" paint-order="stroke">Letlapa House</text></svg></div></div></section>
+
+<section class="rules" id="groups"><div class="in two"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1721222205991-d74bcb224330?w=1000&q=70&auto=format&fit=crop" alt="Swimming pool in front of a house"></div><div><h2>Groups and parties</h2><dl><dt>Can we book the whole house?</dt><dd>Yes. P3,200 a night for up to 16 people, with the pool and kitchen to yourselves.</dd><dt>Can we have a braai?</dt><dd>Yes, with a whole-house booking. The braai stand is free. Bring your own wood.</dd><dt>Can we play music?</dt><dd>Outside until 21:00. Inside is fine after that, if the neighbours can’t hear it.</dd><dt>How many visitors can we have?</dt><dd>Up to 25 people during the day. Ask us first if you need more.</dd></dl></div></div></section>
+
+<section class="last"><div class="in"><h2>Send your dates. We’ll confirm on WhatsApp.</h2><button class="btn" type="button" data-book>Book a stay</button></div></section>
+</main>
+<footer><div class="in">Website concept by <a href="../../index.html">TWS Digital</a>. The guest house, prices and directions are made up. Photos from Unsplash by Sara Abilova, engin akyurt, Alef Morais and others.</div></footer>
+<div class="stick"><span><b>From P450</b>a night</span><button class="btn" type="button" data-book>Book a stay</button></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Book a stay</h2><button class="x" type="button" aria-label="Close">&times;</button></div>
+<form id="f" novalidate>
+<fieldset><legend>Which room?</legend><div class="chips" id="chips"></div></fieldset>
+<fieldset><legend>How long?</legend><div class="chips"><label><input type="radio" name="stay" value="night" checked>Overnight<small>Check in from 14:00</small></label><label id="dayopt"><input type="radio" name="stay" value="day">Day stay<small>10:00 to 16:00</small></label></div></fieldset>
+<div class="pair"><label><span id="inl">Check in</span><input type="date" name="a"></label><label id="outw"><span>Check out</span><input type="date" name="b"></label></div>
+<div class="pair"><label><span>Guests</span><select name="g"></select></label><label><span>Your name</span><input name="n" autocomplete="name"></label></div>
+<div class="total" aria-live="polite"><span id="sum"></span><b id="tot"></b></div>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Send on WhatsApp</button></form>
+<div id="done" hidden><p>On a live site, WhatsApp opens now with this message ready to send to the guest house:</p><div class="chat"><p class="bub" id="msg"></p></div><p>You get the room, dates, guests and total in one message. All you do is confirm.</p><button class="plain" type="button" id="back">Change this booking</button></div>
+</dialog>
+<script>
+const U=(id,h)=>`https://images.unsplash.com/photo-${id}?w=500&h=${h||340}&q=70&auto=format&fit=crop`;
+const R=[
+{k:'Standard room',t:'Double bed and a shared bathroom next door. Four of these.',s:2,n:450,d:250,i:U('1790148574034-1d1756d1fcbf'),a:'Bed with two folded white towels'},
+{k:'Garden room',t:'Queen bed, your own bathroom and a door to the garden. Two of these.',s:2,n:580,d:320,i:U('1793891546293-85829f12adb6'),a:'Bright bedroom with sheer curtains and a balcony door'},
+{k:'Family room',t:'Two double beds, your own bathroom and a fridge.',s:4,n:850,d:450,i:U('1760067537723-bb12d2674e15'),a:'Bedroom with two beds'},
+{k:'Whole house',t:'All seven rooms, the pool, kitchen and braai area.',s:16,n:3200,d:0,i:U('1721222205991-d74bcb224330'),a:'House with a swimming pool'}];
+const $=s=>document.querySelector(s),P=n=>'P'+n.toLocaleString('en-US'),f=$('#f'),dlg=$('#dlg');
+$('#rates').innerHTML=R.map((r,i)=>`<div class="rate"><div class="ph"><img loading="lazy" src="${r.i}" alt="${r.a}"></div><div><h3>${r.k}</h3><p>${r.t} Sleeps ${r.s}.</p></div><div class="cost"><b>${P(r.n)}</b><span>a night</span></div><div class="cost${r.d?'':' none'}"><b>${r.d?P(r.d):'Ask us'}</b><span>day stay</span></div><button class="btn" type="button" data-book="${i}" aria-label="Book the ${r.k.toLowerCase()}">Book</button></div>`).join('');
+$('#chips').innerHTML=R.map((r,i)=>`<label><input type="radio" name="r" value="${i}"${i?'':' checked'}>${r.k}<small>${P(r.n)}, sleeps ${r.s}</small></label>`).join('');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},say=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const today=iso(new Date());f.a.min=today;f.a.value=plus(today,1);f.b.value=plus(today,2);
+function calc(){const r=R[f.r.value];if(!r.d&&f.stay.value=='day')f.stay.value='night';$('#dayopt').hidden=!r.d;const day=f.stay.value=='day';$('#outw').hidden=day;$('#inl').textContent=day?'Date':'Check in';
+const g=Math.min(+f.g.value||2,r.s);if(f.g.length!=r.s)f.g.innerHTML=Array.from({length:r.s},(_,i)=>`<option>${i+1}</option>`).join('');f.g.value=g;
+if(f.a.value)f.b.min=plus(f.a.value,1);const n=f.a.value&&f.b.value?Math.round((new Date(f.b.value)-new Date(f.a.value))/864e5):0;
+const c=day?r.d:n>0?n*r.n:0;$('#sum').textContent=day?'Day stay':n>0?n+(n==1?' night':' nights'):'Choose your dates';$('#tot').textContent=c?P(c):'';return{r,day,n,c}}
+f.addEventListener('input',e=>{if(e.target==f.a&&f.a.value&&f.b.value<=f.a.value)f.b.value=plus(f.a.value,1);$('#err').textContent='';calc()});
+function show(d){f.hidden=d;$('#done').hidden=!d;$('#dt').textContent=d?'Your booking message':'Book a stay'}
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.book)f.r.value=b.dataset.book;show(false);calc();dlg.showModal()}));
+f.addEventListener('submit',e=>{e.preventDefault();const x=calc(),er=!f.a.value||f.a.value<today?'Choose a date from today onwards.':!x.day&&x.n<1?'Check out must be after check in.':!f.n.value.trim()?'Add your name so we know who’s coming.':'';$('#err').textContent=er;if(er)return;
+$('#msg').textContent=`Hi Letlapa House, I’d like to book.\n\nRoom: ${x.r.k}\n${x.day?`Day stay: ${say(f.a.value)}, 10:00 to 16:00`:`Check in: ${say(f.a.value)}\nCheck out: ${say(f.b.value)} (${x.n} ${x.n==1?'night':'nights'})`}\nGuests: ${f.g.value}\nTotal: ${P(x.c)}\n\nIs it available?\n${f.n.value.trim()}`;show(true)});
+$('#back').onclick=()=>show(false);$('.x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target==dlg)dlg.close()};calc();
+</script>
+</body></html>
