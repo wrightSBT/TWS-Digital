@@ -24,8 +24,8 @@
 /* Scroll-linked motion. motion.js sets --p from 0 (entering) to 1 (settled), so it rewinds on the way back up. */
 .section-head h2 em,.about-grid h2 em,.contact-section h2 em{display:inline-block;translate:calc((var(--p,1) - 1) * 64px) 0;opacity:calc(.2 + .8 * var(--p,1))}
 .intro-statement .w{opacity:clamp(.18,calc(var(--p,1) * var(--n) - var(--i)),1)}
-.section-aside,.about-grid>div:last-child,.brief-actions,.work-footer{translate:0 calc((1 - var(--p,1)) * 48px);opacity:calc(.2 + .8 * var(--p,1))}
-.service-card,.process-list article{translate:0 calc((1 - var(--p,1)) * 72px);opacity:calc(.15 + .85 * var(--p,1))}
+.section-aside,.about-grid>div:last-child,.offer-problem .wrap>*,.brief-actions,.work-footer{translate:0 calc((1 - var(--p,1)) * 48px);opacity:calc(.2 + .8 * var(--p,1))}
+.service-card,.offer-card,.offer-list li,.process-list article{translate:0 calc((1 - var(--p,1)) * 72px);opacity:calc(.15 + .85 * var(--p,1))}
 .faq-list details{translate:calc((var(--p,1) - 1) * 56px) 0;opacity:calc(.15 + .85 * var(--p,1))}
 .work-image{clip-path:inset(calc((1 - var(--p,1)) * 20%) calc((1 - var(--p,1)) * 10%) round 20px)}
 .work-image img{scale:calc(1.18 - .18 * var(--p,1))}

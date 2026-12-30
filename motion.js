@@ -59,9 +59,9 @@
   // Neighbours in a row start a little after one another.
   const items = [
     ['.section-head h2, .about-grid h2, .contact-section h2', 0.55],
-    ['.section-aside, .about-grid > div:last-child, .brief-actions, .work-footer', 0.7],
+    ['.section-aside, .about-grid > div:last-child, .offer-problem .wrap > *, .brief-actions, .work-footer', 0.7],
     ['.intro-statement', 0.4],
-    ['.service-card, .process-list article', 0.62],
+    ['.service-card, .offer-card, .offer-list li, .process-list article', 0.62],
     ['.faq-list details', 0.75],
     ['.work-image, .work-meta', 0.55],
   ].flatMap(([selector, end]) => [...document.querySelectorAll(selector)].map(el => ({ el, end })));
@@ -78,7 +78,7 @@
     const max = document.documentElement.scrollHeight - vh;
     const measured = items.map(({ el, end }) => {
       const top = pageTop(el);
-      const lag = el.matches('.service-card, .process-list article, .work-image')
+      const lag = el.matches('.service-card, .offer-card, .process-list article, .work-image')
         ? (el.offsetLeft / innerWidth) * vh * 0.18 : 0;
       const from = top - vh + lag;
       // Items near the foot of the page must still finish at the last scroll position.
