@@ -1,0 +1,77 @@
+/* Motion layer. Everything here is additive: without it (or with reduced motion) the page is complete and still. */
+.view-pill{display:none}
+
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+:root{--ease:cubic-bezier(.16,1,.3,1);interpolate-size:allow-keywords}
+
+/* Hero: the headline arrives line by line, the brand dot lands, the frame opens. */
+.hero h1 .line{display:block;animation:line-in .75s var(--ease) both}
+.hero h1 .line:nth-child(2){animation-delay:.09s}
+.hero h1 .line:nth-child(3){animation-delay:.18s}
+.hero h1 .green-dot{display:inline-block;animation:dot-land .6s var(--ease) .75s both}
+.hero-lede,.hero .actions,.hero-note{animation:settle .7s var(--ease) .35s both}
+.hero .actions{animation-delay:.43s}.hero-note{animation-delay:.5s}
+.hero-art .art-grid{animation:frame-open 1s var(--ease) .45s both}
+@keyframes line-in{from{clip-path:inset(-20% -10% 100% -10%);transform:translateY(.45em)}to{clip-path:inset(-20% -10% -30% -10%);transform:none}}
+@keyframes dot-land{from{opacity:0;transform:translateY(-.9em) scale(1.8)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes frame-open{from{clip-path:inset(12% 18% round 20px)}to{clip-path:inset(0 0 round 20px)}}
+
+/* Hero image leans toward the pointer. */
+.hero-art .art-image img,.hero-art:hover .art-image img{transform:none;scale:1.07;translate:var(--px,0) var(--py,0);transition:translate .5s var(--ease),filter .3s}
+
+/* Project previews uncover as they come into view. */
+.work-image{transition:clip-path .9s var(--ease)}
+.work-image.wait{clip-path:inset(0 0 100% 0 round 20px)}
+.work-grid .work-card:nth-child(even) .work-image{transition-delay:.12s}
+
+/* Process: each step lights up as the reader reaches it. */
+.process-list article{transition:border-color .5s,box-shadow .5s}
+.process-list article>span{transition:background .4s,color .4s,scale .5s var(--ease)}
+.process-list article.is-reached{border-color:var(--green);box-shadow:0 12px 30px rgba(23,25,21,.08)}
+.process-list article.is-reached>span{background:var(--green);color:var(--black);scale:1.08}
+.process-list article:nth-child(even),.process-list article:nth-child(even)>span{transition-delay:.18s}
+
+/* Controls answer the hand. */
+.button,.nav-cta,.whatsapp-float,.brief-close{transition:transform .2s var(--ease),scale .12s,background .2s,color .2s,box-shadow .2s}
+.button:active,.nav-cta:active,.whatsapp-float:active,.brief-close:active{scale:.96}
+.whatsapp-float:hover{transform:translateY(-3px)}
+.button svg,.text-link svg,.service-card>a svg{transition:translate .25s var(--ease)}
+.button:hover svg,.text-link:hover svg,.service-card:hover>a svg{translate:3px -2px}
+.nav>a:not(.nav-cta){position:relative}
+.nav>a:not(.nav-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--green);scale:0 1;transform-origin:left;transition:scale .3s var(--ease)}
+.nav>a:not(.nav-cta):hover::after,.nav>a:not(.nav-cta):focus-visible::after{scale:1 1}
+
+/* FAQ answers open and close instead of jumping. */
+.faq-list details::details-content{block-size:0;overflow:clip;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
+.faq-list details[open]::details-content{block-size:auto}
+
+/* Enquiry dialog rises in and drops away. */
+.brief-dialog{opacity:0;translate:0 24px;transition:opacity .25s,translate .4s var(--ease),overlay .25s allow-discrete,display .25s allow-discrete}
+.brief-dialog[open]{opacity:1;translate:0 0}
+.brief-dialog::backdrop{opacity:0;transition:opacity .25s,overlay .25s allow-discrete,display .25s allow-discrete}
+.brief-dialog[open]::backdrop{opacity:1}
+@starting-style{.brief-dialog[open]{opacity:0;translate:0 24px}.brief-dialog[open]::backdrop{opacity:0}}
+
+@media(max-width:650px){.nav.open{animation:menu-in .3s var(--ease)}}
+@keyframes menu-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -20% 0)}}
+}
+
+/* Whole service card is the link. */
+.service-card{position:relative;transition:border-color .25s,box-shadow .25s}
+.service-card>a::after{content:'';position:absolute;inset:0;border-radius:18px}
+.service-card:hover{border-color:var(--green)!important;box-shadow:0 16px 36px rgba(23,25,21,.09)}
+.service-icon{transition:background .25s,color .25s}
+.service-card:hover .service-icon{background:var(--green);color:var(--black)}
+
+/* "Visit site" tag that follows the pointer over a project preview. */
+@media (hover:hover) and (pointer:fine){
+.view-pill{display:block;position:absolute;left:0;top:0;z-index:2;padding:10px 16px;border-radius:999px;background:var(--black);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;translate:calc(var(--x,0px) + 14px) calc(var(--y,0px) + 14px);opacity:0;scale:.8}
+.work-card:hover .view-pill{opacity:1;scale:1}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.view-pill{transition:opacity .2s,scale .3s var(--ease),translate .12s linear}
+}
+
+@media print{.work-image.wait{clip-path:none}}
