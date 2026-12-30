@@ -135,7 +135,7 @@
 .offer-who{font-size:13px;font-weight:600;color:var(--green-ink)}
 .offer-card h3{font-size:27px;line-height:1.08;letter-spacing:-.04em;margin:6px 0 12px}
 .offer-card p{font-size:15px;color:#666b60;margin-bottom:26px}
-.offer-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.offer-foot{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
 .offer-foot strong{font-size:22px;letter-spacing:-.03em}.offer-foot svg{width:14px;height:14px;vertical-align:middle;margin-left:5px}
 .offer-inline{color:var(--green-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .offer-hero h1{max-width:900px}.offer-hero .hero-copy{width:min(900px,100%)}.offer-hero .hero-lede{font-size:18px}
