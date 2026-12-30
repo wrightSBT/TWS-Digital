@@ -19,19 +19,26 @@
 @keyframes frame-open{from{clip-path:inset(12% 18% round 20px)}to{clip-path:inset(0 0 round 20px)}}
 
 /* Hero image leans toward the pointer. */
-.hero-art .art-image img,.hero-art:hover .art-image img{transform:none;scale:1.07;translate:var(--px,0) var(--py,0);transition:translate .5s var(--ease),filter .3s}
+.hero-art .art-image img,.hero-art:hover .art-image img{transform:none;scale:1.14;translate:var(--px,0px) calc(var(--py,0px) + var(--s,0) * 28px);transition:translate .5s var(--ease),filter .3s}
 
-/* Project previews uncover as they come into view. */
-.work-image{transition:clip-path .9s var(--ease)}
-.work-image.wait{clip-path:inset(0 0 100% 0 round 20px)}
-.work-grid .work-card:nth-child(even) .work-image{transition-delay:.12s}
+/* Scroll-linked motion. motion.js sets --p from 0 (entering) to 1 (settled), so it rewinds on the way back up. */
+.section-head h2 em,.about-grid h2 em,.contact-section h2 em{display:inline-block;translate:calc((var(--p,1) - 1) * 64px) 0;opacity:calc(.2 + .8 * var(--p,1))}
+.intro-statement .w{opacity:clamp(.18,calc(var(--p,1) * var(--n) - var(--i)),1)}
+.section-aside,.about-grid>div:last-child,.brief-actions,.work-footer{translate:0 calc((1 - var(--p,1)) * 48px);opacity:calc(.2 + .8 * var(--p,1))}
+.service-card,.process-list article{translate:0 calc((1 - var(--p,1)) * 72px);opacity:calc(.15 + .85 * var(--p,1))}
+.faq-list details{translate:calc((var(--p,1) - 1) * 56px) 0;opacity:calc(.15 + .85 * var(--p,1))}
+.work-image{clip-path:inset(calc((1 - var(--p,1)) * 20%) calc((1 - var(--p,1)) * 10%) round 20px)}
+.work-image img{scale:calc(1.18 - .18 * var(--p,1))}
+.work-meta{translate:0 calc((1 - var(--p,1)) * 24px)}
 
-/* Process: each step lights up as the reader reaches it. */
+/* Process: each step lights up as the reader reaches it, and dims again on the way back. */
 .process-list article{transition:border-color .5s,box-shadow .5s}
 .process-list article>span{transition:background .4s,color .4s,scale .5s var(--ease)}
 .process-list article.is-reached{border-color:var(--green);box-shadow:0 12px 30px rgba(23,25,21,.08)}
 .process-list article.is-reached>span{background:var(--green);color:var(--black);scale:1.08}
-.process-list article:nth-child(even),.process-list article:nth-child(even)>span{transition-delay:.18s}
+
+/* Reading progress along the header. */
+.site-header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--green);transform-origin:left;scale:var(--read,0) 1}
 
 /* Controls answer the hand. */
 .button,.nav-cta,.whatsapp-float,.brief-close{transition:transform .2s var(--ease),scale .12s,background .2s,color .2s,box-shadow .2s}
@@ -74,4 +81,4 @@
 .view-pill{transition:opacity .2s,scale .3s var(--ease),translate .12s linear}
 }
 
-@media print{.work-image.wait{clip-path:none}}
+@media print{main *{translate:none!important;opacity:1!important;clip-path:none!important}}

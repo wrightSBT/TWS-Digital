@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "motion.css"
+        ],
+        "createdAt": "2026-12-30T07:57:01.999Z",
+        "reason": "Claude triage: line 41 is a horizontal scroll-progress bar on a square full-width header, not a side accent on a rounded box"
+      }
+    ]
+  }
+}
